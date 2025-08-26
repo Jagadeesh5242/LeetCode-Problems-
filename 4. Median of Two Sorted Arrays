@@ -1,0 +1,24 @@
+class Solution {
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+        int a=nums1.length; int b= nums2.length;
+        int z[]=new int[a+b];
+        int aa=0;
+        for(int i=0;i<a;i++){
+            z[aa]=nums1[i];
+            aa++;
+        }
+        for(int j=0;j<b;j++){
+            z[aa]=nums2[j];
+            aa++;
+        }
+        Arrays.sort(z);
+        if((a+b)%2!=0){
+            return (double)z[(a+b)/2];
+        }
+        int anss=z[((a+b)/2)-1];
+        int ansnsn=z[((a+b)/2)];
+
+       // System.out.print(anss+" "+ ansnsn);
+        return (double)(anss+ansnsn)/2;
+    }
+}
